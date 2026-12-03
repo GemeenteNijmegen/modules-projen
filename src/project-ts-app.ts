@@ -9,7 +9,7 @@ import {
 } from './shared';
 
 export interface GemeenteNijmegenTsAppOptions
-  extends TypeScriptProjectOptions, GemeenteNijmegenOptions {}
+  extends TypeScriptProjectOptions, GemeenteNijmegenOptions { }
 
 /**
  * A GemeenteNijmegen projen project type for TypeScript applications.
@@ -17,7 +17,7 @@ export interface GemeenteNijmegenTsAppOptions
  * @pjid ts-app
  */
 export class GemeenteNijmegenTsApp extends TypeScriptAppProject {
-  private readonly options: GemeenteNijmegenTsAppOptions;
+  private readonly gnOptions: GemeenteNijmegenTsAppOptions;
 
   constructor(options: GemeenteNijmegenTsAppOptions) {
     options = setDefaultValues(options);
@@ -33,10 +33,10 @@ export class GemeenteNijmegenTsApp extends TypeScriptAppProject {
      */
     setupSharedConfiguration(this, options);
 
-    this.options = options;
+    this.gnOptions = options;
   }
 
   public configuredOptions() {
-    return this.options;
+    return this.gnOptions;
   }
 }

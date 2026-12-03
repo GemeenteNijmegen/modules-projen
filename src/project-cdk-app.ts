@@ -26,7 +26,7 @@ export interface GemeenteNijmegenCdkAppOptions extends AwsCdkTypeScriptAppOption
  */
 export class GemeenteNijmegenCdkApp extends AwsCdkTypeScriptApp {
 
-  private readonly options: GemeenteNijmegenCdkAppOptions;
+  private readonly gnOptions: GemeenteNijmegenCdkAppOptions;
 
   constructor(options: GemeenteNijmegenCdkAppOptions) {
 
@@ -37,18 +37,6 @@ export class GemeenteNijmegenCdkApp extends AwsCdkTypeScriptApp {
 
     options = setDefaultValues(options);
     options = setupDefaultCdkOptions(options);
-
-    /**
-     * Add lint script to projen scripts only if
-     * there are no scripts or the lint script is not set
-     */
-    options = {
-      ...options,
-      scripts: {
-        lint: 'cfn-lint cdk.out/**/*.template.json -i W3005 W2001',
-        ...options.scripts,
-      },
-    };
 
     /**
      * Set additinal gitignore for cdk app
@@ -93,6 +81,13 @@ export class GemeenteNijmegenCdkApp extends AwsCdkTypeScriptApp {
       new GemeenteNijmegenSampleFiles(this);
     }
 
+    /**
+     * Add a lint task, only if the project does not define one itself
+     */
+    this.tasks.tryFind('lint') ?? this.addTask('lint', {
+      description: 'Lint synthesized CloudFormation templates',
+      exec: 'cfn-lint cdk.out/**/*.template.json -i W3005 W2001',
+    });
 
     // Setup dependencies that must be included
     this.addDeps(
@@ -107,11 +102,11 @@ export class GemeenteNijmegenCdkApp extends AwsCdkTypeScriptApp {
      */
     setupSharedConfiguration(this, options);
 
-    this.options = options;
+    this.gnOptions = options;
   }
 
   public configuredOptions() {
-    return this.options;
+    return this.gnOptions;
   }
 
 }

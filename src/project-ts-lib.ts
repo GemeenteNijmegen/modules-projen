@@ -7,7 +7,7 @@ import {
 } from './shared';
 
 export interface GemeenteNijmegenTsPackageOptions extends
-  TypeScriptProjectOptions, GemeenteNijmegenOptions {}
+  TypeScriptProjectOptions, GemeenteNijmegenOptions { }
 
 /**
  * A GemeenteNijmegen projen porject type for typescript projects
@@ -17,7 +17,7 @@ export interface GemeenteNijmegenTsPackageOptions extends
  */
 export class GemeenteNijmegenTsPackage extends TypeScriptProject {
 
-  private readonly options: GemeenteNijmegenTsPackageOptions;
+  private readonly gnOptions: GemeenteNijmegenTsPackageOptions;
 
   constructor(options: GemeenteNijmegenTsPackageOptions) {
 
@@ -36,11 +36,11 @@ export class GemeenteNijmegenTsPackage extends TypeScriptProject {
      */
     setupSharedConfiguration(this, options);
 
-    this.options = options;
+    this.gnOptions = options;
   }
 
   public configuredOptions() {
-    return this.options;
+    return this.gnOptions;
   }
 
 }

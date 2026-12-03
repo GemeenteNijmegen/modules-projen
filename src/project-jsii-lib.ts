@@ -2,7 +2,7 @@ import { JsiiProject, JsiiProjectOptions } from 'projen/lib/cdk';
 import { GemeenteNijmegenOptions, setDefaultValues, setDefaultValuesNpmPublish, setupSharedConfiguration } from './shared';
 
 export interface GemeenteNijmegenJsiiOptions extends
-  JsiiProjectOptions, GemeenteNijmegenOptions {}
+  JsiiProjectOptions, GemeenteNijmegenOptions { }
 
 /**
  * A GemeenteNijmegen projen project type for Jsii projects
@@ -12,7 +12,7 @@ export interface GemeenteNijmegenJsiiOptions extends
  */
 export class GemeenteNijmegenJsii extends JsiiProject {
 
-  private readonly options: GemeenteNijmegenJsiiOptions;
+  private readonly gnOptions: GemeenteNijmegenJsiiOptions;
 
   constructor(options: GemeenteNijmegenJsiiOptions) {
 
@@ -31,11 +31,11 @@ export class GemeenteNijmegenJsii extends JsiiProject {
      */
     setupSharedConfiguration(this, options);
 
-    this.options = options;
+    this.gnOptions = options;
   }
 
   public configuredOptions() {
-    return this.options;
+    return this.gnOptions;
   }
 
 }
