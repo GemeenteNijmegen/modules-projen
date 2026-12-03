@@ -1,5 +1,5 @@
 import { cdk } from 'projen';
-import { GithubCredentials } from 'projen/lib/github';
+import { GithubCredentials, PullRequestLintTrigger } from 'projen/lib/github';
 import { NodePackageManager, NpmAccess } from 'projen/lib/javascript';
 import { Defaults } from './src/defaults';
 
@@ -26,19 +26,20 @@ const project = new cdk.JsiiProject({
     'ts-node',
   ],
   peerDeps: [
-    'projen@>=0.99.27',
+    'projen@>=0.105.0',
     'constructs',
   ], // Make sure the consuming library will provide a projen version.
   packageName: packageName,
-  scripts: {
-    'extract': 'cd dist/js && rm -rf package && tar -xzvf projen-project-type@*',
-    'bundle-templates': 'npx ts-node src/sample/bundletemplates.ts',
-  },
   githubOptions: {
     projenCredentials: GithubCredentials.fromApp(),
+    pullRequestLintOptions: {
+      trigger: PullRequestLintTrigger.PULL_REQUEST,
+    },
   },
 });
 
+project.addTask('extract', { exec: 'cd dist/js && rm -rf package && tar -xzvf projen-project-type@*' });
+project.addTask('bundle-templates', { exec: 'npx ts-node src/sample/bundletemplates.ts' });
 project.tasks.tryFind('pre-compile')?.exec('npx projen bundle-templates');
 
 project.synth();
