@@ -15,6 +15,11 @@ const project = new cdk.JsiiProject({
   majorVersion: 1,
   name: projectName,
   projenrcTs: true,
+  typescriptVersion: '~5.9.0',
+  jestOptions: {
+    jestVersion: '^30',
+    experimentalVmModules: true,
+  },
   license: 'EUPL-1.2',
   release: true,
   releaseToNpm: true,
