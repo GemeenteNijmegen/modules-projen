@@ -25,7 +25,7 @@
     },
     {
       "name": "commit-and-tag-version",
-      "version": "^12",
+      "version": "^13",
       "type": "build"
     },
     {
@@ -52,7 +52,7 @@
     },
     {
       "name": "jest-junit",
-      "version": "^16",
+      "version": "^17",
       "type": "build"
     },
     {
@@ -100,7 +100,7 @@
     },
     {
       "name": "projen",
-      "version": ">=0.99.27",
+      "version": ">=0.105.0",
       "type": "peer"
     }
   ],
