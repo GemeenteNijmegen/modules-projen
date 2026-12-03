@@ -1,5 +1,5 @@
 import { Project, TextFile } from 'projen';
-import { GithubCredentials } from 'projen/lib/github';
+import { GithubCredentials, PullRequestLintTrigger } from 'projen/lib/github';
 import { NodePackageManager, NodeProject, NodeProjectOptions, NpmAccess } from 'projen/lib/javascript';
 import combine from './combine';
 import { Defaults } from './defaults';
@@ -87,6 +87,7 @@ export function setDefaultValues<T extends CombinedProjectOptions>(options: T): 
       projenCredentials: GithubCredentials.fromApp(),
       mergify: false,
       pullRequestLintOptions: {
+        trigger: PullRequestLintTrigger.PULL_REQUEST,
         semanticTitleOptions: {
           types: ['fix', 'feat', 'chore', 'docs', 'test'],
         },
