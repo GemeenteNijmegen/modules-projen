@@ -31,7 +31,7 @@ export function addMergeJob(project: Project, upgradeBranches: string[]) {
 
   const workflow = new GithubWorkflow(github, 'auto-merge');
   workflow.on({
-    pullRequestTarget: {
+    pullRequest: {
       types: [
         'labeled',
         'opened',
