@@ -39,7 +39,7 @@
   "devDependencies": {
     "@stylistic/eslint-plugin": "^2",
     "@types/jest": "^30",
-    "@types/node": "ts5.9",
+    "@types/node": "ts6.0",
     "@typescript-eslint/eslint-plugin": "^8",
     "@typescript-eslint/parser": "^8",
     "commit-and-tag-version": "^13",
@@ -57,7 +57,7 @@
     "projen": "0.105.0",
     "ts-jest": "^29",
     "ts-node": "^10.9.2",
-    "typescript": "~5.9.0"
+    "typescript": "~6.0.0"
   },
   "peerDependencies": {
     "constructs": "^10.8.1",

@@ -15,7 +15,7 @@ const project = new cdk.JsiiProject({
   majorVersion: 1,
   name: projectName,
   projenrcTs: true,
-  typescriptVersion: '~5.9.0',
+  typescriptVersion: Defaults.DEFAULT_TYPESCRIPT_VERSION,
   jestOptions: {
     jestVersion: '^30',
     experimentalVmModules: true,

@@ -55,6 +55,7 @@ export function setDefaultValues<T extends CombinedProjectOptions>(options: T): 
     // GH actions node version the same as aws pipeline
     workflowNodeVersion: Defaults.DEFAULT_NODE_VERSION,
     packageManager: NodePackageManager.NPM,
+    typescriptVersion: Defaults.DEFAULT_TYPESCRIPT_VERSION,
     ...options,
   };
 
@@ -77,6 +78,19 @@ export function setDefaultValues<T extends CombinedProjectOptions>(options: T): 
       },
     },
     ...options,
+  };
+
+  /**
+   * Jest 30 with experimental VM modules: projen (>= 0.105) depends on the ESM-only
+   * dax package, which Jest 29 cannot load. Project-specific jestOptions are kept.
+   */
+  options = {
+    ...options,
+    jestOptions: {
+      jestVersion: '^30',
+      experimentalVmModules: true,
+      ...options.jestOptions,
+    },
   };
 
   /**

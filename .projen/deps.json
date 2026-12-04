@@ -12,7 +12,7 @@
     },
     {
       "name": "@types/node",
-      "version": "ts5.9",
+      "version": "ts6.0",
       "type": "build"
     },
     {
@@ -96,7 +96,7 @@
     },
     {
       "name": "typescript",
-      "version": "~5.9.0",
+      "version": "~6.0.0",
       "type": "build"
     },
     {
