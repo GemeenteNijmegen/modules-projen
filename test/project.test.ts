@@ -28,6 +28,12 @@ describe('NijmegenProject Defaults', () => {
     allowedLabels.forEach(l => expect(PrLintWorkflow).toContain(l));
   });
 
+  test('PR Linting does not use pull_request_target', () => {
+    const PrLintWorkflow = snapshot['.github/workflows/pull-request-lint.yml'];
+    expect(PrLintWorkflow).not.toContain('pull_request_target:');
+    expect(PrLintWorkflow).toContain('pull_request:');
+  });
+
   test('Upgrade acceptance', () => {
     const upgradeWorkflow = snapshot['.github/workflows/upgrade-acceptance.yml'];
     expect(upgradeWorkflow).toBeDefined();

@@ -2,7 +2,7 @@ import { AwsCdkConstructLibrary, AwsCdkConstructLibraryOptions } from 'projen/li
 import { GemeenteNijmegenOptions, setDefaultValues, setDefaultValuesNpmPublish, setupDefaultCdkOptions, setupSharedConfiguration } from './shared';
 
 export interface GemeenteNijmegenCdkLibOptions extends
-  AwsCdkConstructLibraryOptions, GemeenteNijmegenOptions {}
+  AwsCdkConstructLibraryOptions, GemeenteNijmegenOptions { }
 
 /**
  * A GemeenteNijmegen projen project type for AwsCdkConstructLibraries
@@ -12,7 +12,7 @@ export interface GemeenteNijmegenCdkLibOptions extends
  */
 export class GemeenteNijmegenCdkLib extends AwsCdkConstructLibrary {
 
-  private readonly options: GemeenteNijmegenCdkLibOptions;
+  private readonly gnOptions: GemeenteNijmegenCdkLibOptions;
 
   constructor(options: GemeenteNijmegenCdkLibOptions) {
 
@@ -32,11 +32,11 @@ export class GemeenteNijmegenCdkLib extends AwsCdkConstructLibrary {
      */
     setupSharedConfiguration(this, options);
 
-    this.options = options;
+    this.gnOptions = options;
   }
 
   public configuredOptions() {
-    return this.options;
+    return this.gnOptions;
   }
 
 }

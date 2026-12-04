@@ -1,5 +1,5 @@
 import { Project, TextFile } from 'projen';
-import { GithubCredentials } from 'projen/lib/github';
+import { GithubCredentials, PullRequestLintTrigger } from 'projen/lib/github';
 import { NodePackageManager, NodeProject, NodeProjectOptions, NpmAccess } from 'projen/lib/javascript';
 import combine from './combine';
 import { Defaults } from './defaults';
@@ -55,6 +55,7 @@ export function setDefaultValues<T extends CombinedProjectOptions>(options: T): 
     // GH actions node version the same as aws pipeline
     workflowNodeVersion: Defaults.DEFAULT_NODE_VERSION,
     packageManager: NodePackageManager.NPM,
+    typescriptVersion: Defaults.DEFAULT_TYPESCRIPT_VERSION,
     ...options,
   };
 
@@ -79,6 +80,14 @@ export function setDefaultValues<T extends CombinedProjectOptions>(options: T): 
     ...options,
   };
 
+  options = {
+    ...options,
+    jestOptions: {
+      ...Defaults.DEFAULT_JEST_OPTIONS,
+      ...options.jestOptions,
+    },
+  };
+
   /**
    * Set default github options (Adds docs: as acceptable prefix for PR linting)
    */
@@ -87,6 +96,7 @@ export function setDefaultValues<T extends CombinedProjectOptions>(options: T): 
       projenCredentials: GithubCredentials.fromApp(),
       mergify: false,
       pullRequestLintOptions: {
+        trigger: PullRequestLintTrigger.PULL_REQUEST,
         semanticTitleOptions: {
           types: ['fix', 'feat', 'chore', 'docs', 'test'],
         },
