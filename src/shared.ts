@@ -80,15 +80,10 @@ export function setDefaultValues<T extends CombinedProjectOptions>(options: T): 
     ...options,
   };
 
-  /**
-   * Jest 30 with experimental VM modules: projen (>= 0.105) depends on the ESM-only
-   * dax package, which Jest 29 cannot load. Project-specific jestOptions are kept.
-   */
   options = {
     ...options,
     jestOptions: {
-      jestVersion: '^30',
-      experimentalVmModules: true,
+      ...Defaults.DEFAULT_JEST_OPTIONS,
       ...options.jestOptions,
     },
   };

@@ -16,10 +16,7 @@ const project = new cdk.JsiiProject({
   name: projectName,
   projenrcTs: true,
   typescriptVersion: Defaults.DEFAULT_TYPESCRIPT_VERSION,
-  jestOptions: {
-    jestVersion: '^30',
-    experimentalVmModules: true,
-  },
+  jestOptions: Defaults.DEFAULT_JEST_OPTIONS,
   license: 'EUPL-1.2',
   release: true,
   releaseToNpm: true,
