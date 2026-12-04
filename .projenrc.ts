@@ -38,6 +38,7 @@ const project = new cdk.JsiiProject({
       trigger: PullRequestLintTrigger.PULL_REQUEST,
     },
   },
+  gitignore: ['.DS_Store'],
 });
 
 project.addTask('extract', { exec: 'cd dist/js && rm -rf package && tar -xzvf projen-project-type@*' });
